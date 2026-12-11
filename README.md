@@ -72,3 +72,11 @@ Player accounts, scores, and gameplay history are not permanently stored.
 Phase 2: Software Requirements Specification (SRS), GitHub Repository, and Jira Setup.
 
 The system is currently in the planning and design stage. Implementation and integration are planned for future development sprints.
+
+## GitHub–Jira Integration
+
+The EduEscape VR repository is connected to Jira using GitHub for Atlassian.
+
+All team members should include the corresponding Jira issue key in branch names, commit messages, and pull request titles to support development tracking and traceability.
+
+Example: EV-11 — Initialize GitHub Repository.
