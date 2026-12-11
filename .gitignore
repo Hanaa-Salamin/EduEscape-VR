@@ -1,0 +1,78 @@
+# ==========================================
+# EduEscape VR - Git Ignore
+# ==========================================
+
+# Unity generated files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+.utmp/
+ExportedObj/
+.gradle/
+[Aa]ssets/AssetStoreTools*
+[Aa]ssets/Plugins/Editor/JetBrains*
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+
+# Unity generated IDE files
+vr-app/*.csproj
+vr-app/*.sln
+vr-app/*.suo
+vr-app/*.user
+vr-app/*.pidb
+vr-app/*.booproj
+vr-app/*.unityproj
+
+# Unity build outputs
+*.apk
+*.aab
+*.unitypackage
+
+# ASP.NET Core / .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+
+# IDE settings
+.vs/
+.vscode/
+.idea/
+
+# Web Admin Panel
+node_modules/
+dist/
+npm-debug.log*
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+*.bak
