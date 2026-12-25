@@ -34,7 +34,7 @@ $notes = Join-Path ([IO.Path]::GetTempPath()) "eduescape-$Version.md"
 Meta Quest build of EduEscape VR (Android 12L or later, arm64). It uses the live server $PublicUrl.
 
 Install with developer mode on: ``adb install -r EduEscapeVR-$Version.apk``. The app is then under Unknown Sources.
-The first start can take up to a minute, because the free server sleeps when nobody uses it.
+Not tested on a headset yet. The first start can take up to a minute, because the free server sleeps when nobody uses it.
 
 SHA-256: ``$sha``
 "@ | Set-Content $notes -Encoding utf8
