@@ -1,20 +1,19 @@
 # EduEscape VR
 
-## Project Overview
+An educational VR escape room about five networking devices: Router, Switch, Wireless Access Point, Network Interface Card
+and Ethernet Cable. The player picks up the devices, reads their information, and must answer all five quiz questions
+correctly to open the exit door. An administrator edits the texts and questions on a web page; the game shows the new
+content without being rebuilt.
 
-EduEscape VR is an interactive educational virtual reality escape room designed to help users learn about networking components using Meta Quest headsets.
+![The lab](docs/images/room-start.png)
 
-The game combines interactive 3D component exploration with an educational quiz in a virtual room.
-
-## Networking Components
-
-The virtual room contains five networking components:
-
-- Router
-- Switch
-- Wireless Access Point (AP)
-- Network Interface Card (NIC)
-- Ethernet Cable
+| Part | Technology | Folder |
+|---|---|---|
+| VR application | Unity 6000.3.31f1, XR Interaction Toolkit, OpenXR, URP | `vr-app` |
+| REST API | ASP.NET Core 8, EF Core, JWT, bcrypt | `backend` |
+| Admin panel | HTML, CSS, JavaScript | `admin-panel` |
+| HTTPS entry point | nginx | `web` |
+| Database | MySQL 8 | Docker volume |
 
 ## Main Features
 
@@ -46,20 +45,63 @@ The system follows a three-tier client-server architecture:
 
 Player accounts, scores, and gameplay history are not permanently stored.
 
-## Technology Stack
+## Start the server
+Needs Docker Desktop. The first time, copy the settings file and replace every `<...>` value in it:
 
-| Technology | Purpose |
+```powershell
+copy .env.example .env
+```
+```powershell
+docker compose up -d --build
+```
+
+| Address | Use |
 |---|---|
-| Unity | VR game development |
-| C# | Gameplay and backend programming |
-| XR Interaction Toolkit | VR interaction |
-| OpenXR | Headset integration |
-| Meta Quest | Target VR platform |
-| ASP.NET Core | REST API development |
-| HTML, CSS, JavaScript | Web administration interface |
-| MySQL | Database management |
-| GitHub | Version control |
-| Jira | Agile project management |
+| http://localhost:8081 | Admin panel on this computer |
+| http://localhost:8080/swagger | API documentation |
+| `https://<computer address>:8443` | Unity, Meta Quest and the admin panel over HTTPS |
+
+`docker compose stop` stops the system and keeps the data. **Do not use `docker compose down -v`: `-v` deletes the database.**
+
+## Connect Unity to the server
+Once per computer, after the server has started (it creates the HTTPS certificate):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\configure-unity-api.ps1
+```
+
+This writes `vr-app/Assets/StreamingAssets/api-config.json` with the address and the certificate fingerprint. Run it again
+if the computer gets another address. Details: [docs/UNITY_GUIDE.md](docs/UNITY_GUIDE.md).
+
+## Play
+Open `vr-app` in Unity 6000.3.31f1, open `Assets/Scenes/EduEscapeRoom.unity`, press Play. Mouse and keyboard work without a headset; the keys are shown on the screen.
+Step-by-step demonstration: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
+
+## Without Unity, and for teammates
+`scripts\make-packages.ps1` makes two zip files: the Unity project, and a Windows program that needs no Unity. Both need Docker Desktop.
+Instructions in Arabic: [laptop/GUIDE-AR.html](laptop/GUIDE-AR.html).
+
+## Test
+```powershell
+dotnet test backend/EduEscape.sln
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run-unity-tests.ps1 -Live
+```
+Docker must be running for the backend tests, and the Unity window must be closed for the Unity tests.
+
+## Documents
+| File | Content |
+|---|---|
+| [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) | What was built, test results, limits, what is left |
+| [REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Every SRS requirement, where it is implemented, how it was tested |
+| [UNITY_GUIDE.md](docs/UNITY_GUIDE.md) | Editor menu, connection settings, simulator keys, Android build, headset |
+| [DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | Demonstration script |
+| [USER_TEST_FORM.md](docs/USER_TEST_FORM.md) | Form for the five-user test (NFR-03, NFR-04) |
+| [DESIGN_PATTERNS.md](docs/DESIGN_PATTERNS.md) | Repository, Strategy, Observer |
+| [ASSET_LICENSES.md](docs/ASSET_LICENSES.md) | Sources and licences |
+
+Players have no accounts, and their answers and scores are never stored.
 
 ## Academic Information
 
@@ -69,6 +111,12 @@ Player accounts, scores, and gameplay history are not permanently stored.
 
 ## Project Status
 
-Phase 2: Software Requirements Specification (SRS), GitHub Repository, and Jira Setup.
+Phase 3: implementation, integration and testing. Results and open points: [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
 
-The system is currently in the planning and design stage. Implementation and integration are planned for future development sprints.
+## GitHub–Jira Integration
+
+The EduEscape VR repository is connected to Jira using GitHub for Atlassian.
+
+All team members should include the corresponding Jira issue key in branch names, commit messages, and pull request titles to support development tracking and traceability.
+
+Example: EV-11 — Initialize GitHub Repository.

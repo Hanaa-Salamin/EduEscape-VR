@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ==========================================
 # EduEscape VR - Git Ignore
 # ==========================================
@@ -76,3 +77,10 @@ Desktop.ini
 *.tmp
 *.log
 *.bak
+=======
+.env
+bin/
+obj/
+.vs/
+*.user
+>>>>>>> d8cf83f (Add Phase 3 implementation files)
