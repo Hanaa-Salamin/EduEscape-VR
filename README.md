@@ -1,5 +1,7 @@
 # EduEscape VR
 
+[![CI](https://github.com/Hanaa-Salamin/EduEscape-VR/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hanaa-Salamin/EduEscape-VR/actions/workflows/ci.yml)
+
 An educational VR escape room about five networking devices: Router, Switch, Wireless Access Point, Network Interface Card
 and Ethernet Cable. The player picks up the devices, reads their information, and must answer all five quiz questions
 correctly to open the exit door. An administrator edits the texts and questions on a web page; the game shows the new
@@ -95,6 +97,8 @@ Docker must be running for the backend tests, and the Unity window must be close
 |---|---|
 | [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) | What was built, test results, limits, what is left |
 | [REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Every SRS requirement, where it is implemented, how it was tested |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production image, CI/CD, cloud setup, APK release, API documentation |
+| [DEFENSE_GUIDE.md](docs/DEFENSE_GUIDE.md) | Final presentation and likely questions |
 | [UNITY_GUIDE.md](docs/UNITY_GUIDE.md) | Editor menu, connection settings, simulator keys, Android build, headset |
 | [DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | Demonstration script |
 | [USER_TEST_FORM.md](docs/USER_TEST_FORM.md) | Form for the five-user test (NFR-03, NFR-04) |
@@ -111,7 +115,7 @@ Players have no accounts, and their answers and scores are never stored.
 
 ## Project Status
 
-Phase 3: implementation, integration and testing. Results and open points: [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
+Phase 4: containers, CI/CD and cloud deployment, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Phase 3 results and open points: [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
 
 ## GitHub–Jira Integration
 
