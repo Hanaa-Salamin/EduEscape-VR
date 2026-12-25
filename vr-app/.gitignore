@@ -1,0 +1,12 @@
+# In addition to the .gitignore of the repository
+.utmp/
+*.slnx
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Address of one computer: created by START.bat or scripts/configure-unity-api.ps1
+Assets/StreamingAssets/api-config.json
+Assets/StreamingAssets/api-config.json.meta
+
+# Not Unity's per-user folder: these are project settings inside Assets
+!Assets/CompositionLayers/UserSettings/
