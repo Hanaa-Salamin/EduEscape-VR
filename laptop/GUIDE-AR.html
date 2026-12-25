@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduEscape VR: دليل التشغيل على اللابتوب</title>
+<style>
+body { font: 18px/1.8 "Segoe UI", Tahoma, sans-serif; max-width: 820px; margin: 32px auto; padding: 0 20px; color: #16202e; background: #fff; }
+h1 { font-size: 30px; line-height: 1.4; } h2 { font-size: 23px; margin-top: 36px; border-bottom: 2px solid #0e7cc4; padding-bottom: 4px; }
+code, kbd { direction: ltr; unicode-bidi: isolate; background: #eaf1f8; border-radius: 4px; padding: 1px 7px; font: 16px Consolas, monospace; }
+table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #c5d2e0; padding: 6px 12px; text-align: right; } th { background: #eaf1f8; }
+li { margin: 6px 0; } .note { background: #fff6dc; border-right: 4px solid #d99a00; padding: 8px 16px; }
+</style>
+</head>
+<body>
+<h1>EduEscape VR: دليل التشغيل على اللابتوب</h1>
+<p>غرفة افتراضية فيها خمسة أجهزة شبكات. لازم تجاوبوا على خمسة أسئلة صح عشان يفتح باب الخروج. ما في داعي لنظارة.</p>
+
+<h2>أي ملف معك؟</h2>
+<table>
+<tr><th>الملف</th><th>لمين</th><th>شو لازم يكون منزّل</th></tr>
+<tr><td><code>EduEscape-Laptop-Game.zip</code></td><td>للي بده يلعب أو يعرض بس، بدون Unity</td><td>Docker Desktop</td></tr>
+<tr><td><code>EduEscape-Unity-Project.zip</code></td><td>للي بده يفتح المشروع ويعدّل عليه</td><td>Docker Desktop، وUnity Hub مع Unity إصدار <code>6000.3.31f1</code></td></tr>
+</table>
+<p>البرنامج لويندوز 10 أو 11 (64-bit). الإنترنت لازم أول مرة بس.</p>
+
+<h2>التجهيز أول مرة</h2>
+<ol>
+<li>نزّلوا Docker Desktop من <a href="https://www.docker.com/products/docker-desktop/">موقعه الرسمي</a>، وأعيدوا تشغيل اللابتوب، وافتحوه مرة ووافقوا على شروطه.</li>
+<li>فكّوا ضغط الملف (كليك يمين ثم Extract All) في مكان مساره قصير، مثل <code>C:\EduEscape</code>. لا تشغّلوه من جوّا ملف الـ zip.</li>
+<li>اضغطوا مرتين على <code>START.bat</code>. أول مرة بينزّل حوالي 1.5 جيجا وممكن ياخد 10 دقائق أو أكثر. استنوا لحد ما تطلع جملة <code>The server is ready</code>.</li>
+</ol>
+<p class="note">إذا طلعت رسالة Windows protected your PC: هاي بتطلع لأن البرنامج مش موقّع من شركة. إذا الملف واصلكم من زميلتكم مباشرة، اضغطوا More info ثم Run anyway.</p>
+
+<h2>التشغيل بدون Unity</h2>
+<p><code>START.bat</code> بيفتح اللعبة لحاله. اضغطوا بالماوس مرة لتبدأ. كل مرة بدكم تلعبوا، شغّلوا <code>START.bat</code>.</p>
+
+<h2>فتح المشروع في Unity</h2>
+<ol>
+<li>شغّلوا <code>START.bat</code> قبل أول مرة تضغطوا فيها Play. هو بيجهّز الاتصال بالسيرفر على جهازكم.</li>
+<li>من Unity Hub نزّلوا الإصدار <code>6000.3.31f1</code> من Installs. إذا ما كان بالقائمة، بتلاقوه في <a href="https://unity.com/releases/editor/archive">أرشيف Unity</a>.</li>
+<li>في Projects اضغطوا Add ثم Add project from disk، واختاروا المجلد <code>vr-app</code> اللي جوّا المشروع.</li>
+<li>أول فتحة بتطوّل لأن Unity بيجهّز الملفات. هذا طبيعي.</li>
+<li>افتحوا المشهد <code>Assets/Scenes/EduEscapeRoom</code>، واضغطوا Play، ثم اضغطوا داخل شاشة Game.</li>
+</ol>
+
+<h2>التحكم</h2>
+<table>
+<tr><th>الزر</th><th>شو بيعمل</th></tr>
+<tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>المشي</td></tr>
+<tr><td>الماوس أو الأسهم</td><td>النظر حواليكم</td></tr>
+<tr><td><kbd>E</kbd></td><td>مسك الجهاز اللي قدامكم، أو إرجاعه لمكانه، أو بدء الأسئلة عند الباب</td></tr>
+<tr><td><kbd>I</kbd></td><td>عرض معلومات الجهاز اللي بإيدكم، أو تسكيرها</td></tr>
+<tr><td><kbd>R</kbd></td><td>تدوير الجهاز</td></tr>
+<tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td><td>اختيار الجواب</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>السؤال التالي، ثم إرسال الأجوبة</td></tr>
+<tr><td>زر الماوس اليسار</td><td>ضغط الشي اللي بنص الشاشة</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>إيقاف مؤقت. بعده <kbd>Q</kbd> للخروج من البرنامج</td></tr>
+</table>
+<ol>
+<li>قرّبوا من جهاز واضغطوا <kbd>E</kbd>، ثم <kbd>I</kbd> لقراءة معلوماته، ثم <kbd>E</kbd> لإرجاعه.</li>
+<li>بعد الأجهزة الخمسة، روحوا لباب EXIT واضغطوا <kbd>E</kbd>. بياخدكم لشاشة الأسئلة.</li>
+<li>جاوبوا على الأسئلة الخمسة. على 5/5 بيفتح الباب، فاضغطوا <kbd>W</kbd> واطلعوا. إذا في غلط اضغطوا <kbd>Enter</kbd> وجرّبوا كمان مرة.</li>
+</ol>
+
+<h2>صفحة الأدمن</h2>
+<p>لتعديل النصوص والأسئلة: <a href="http://localhost:9081">http://localhost:9081</a> واسم المستخدم <code>admin</code>. كلمة السر بتنعمل لحالها ومختلفة على كل لابتوب. بتلاقوها بالسطر <code>SEED_ADMIN_PASSWORD</code> في الملف <code>%LOCALAPPDATA%\EduEscapeVR\server.env</code>. لا تبعتوا هذا الملف لحدا.</p>
+<p>كل لابتوب إله قاعدة بيانات لحاله، فالتعديل عند وحدة ما بيظهر عند الباقي.</p>
+
+<h2>إذا في مشكلة</h2>
+<table>
+<tr><th>المشكلة</th><th>الحل</th></tr>
+<tr><td>Docker is not running</td><td>افتحوا Docker Desktop واستنوا كلمة Engine running، ثم <code>START.bat</code></td></tr>
+<tr><td>Connection problem أو Setup needed داخل اللعبة</td><td>شغّلوا <code>START.bat</code>، ثم اضغطوا <kbd>Enter</kbd> داخل اللعبة</td></tr>
+<tr><td>الأزرار ما بتستجيب في Unity</td><td>اضغطوا مرة داخل شاشة Game</td></tr>
+<tr><td>بدكم توقفوا السيرفر</td><td><code>STOP.bat</code>، والبيانات بتضل محفوظة</td></tr>
+</table>
+</body>
+</html>

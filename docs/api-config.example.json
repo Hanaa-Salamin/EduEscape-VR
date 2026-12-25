@@ -1,0 +1,6 @@
+{
+  "editorBaseUrl": "https://localhost:8443/api/v1",
+  "deviceBaseUrl": "https://YOUR-COMPUTER-ADDRESS:8443/api/v1",
+  "certificateSha256": "SHA-256 OF web/certs/server.crt",
+  "timeoutSeconds": 10
+}

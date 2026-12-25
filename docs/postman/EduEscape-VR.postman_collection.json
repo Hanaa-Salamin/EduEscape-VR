@@ -25,7 +25,8 @@
     },
     {
       "key": "adminPassword",
-      "value": "Admin@12345"
+      "value": "",
+      "description": "Enter SEED_ADMIN_PASSWORD from your .env file here (current value only, do not commit it)."
     },
     {
       "key": "token",
