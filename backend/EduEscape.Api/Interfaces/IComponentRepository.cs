@@ -8,3 +8,10 @@ public interface IComponentRepository
     Task<Component?> GetByIdAsync(int id);
     Task SaveChangesAsync();
 }
+///
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
