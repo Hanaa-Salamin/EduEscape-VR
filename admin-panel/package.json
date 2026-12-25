@@ -1,0 +1,15 @@
+{
+  "name": "eduescape-admin-panel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "build": "esbuild api.js auth.js dashboard.js style.css --minify --outdir=dist && cp *.html dist/ && (cp version.txt dist/ 2>/dev/null || true)"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
+  }
+}

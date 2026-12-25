@@ -22,7 +22,7 @@ function Copy-Folder([string]$From, [string]$To, [string[]]$NoFolders = @(), [st
 
 function Copy-Server([string]$To) {
     Copy-Folder "$root\web" "$To\web" @() @('server.crt', 'server.key')
-    Copy-Folder "$root\admin-panel" "$To\admin-panel"
+    Copy-Folder "$root\admin-panel" "$To\admin-panel" @('node_modules', 'dist')
     New-Item -ItemType Directory -Force "$To\laptop" | Out-Null
     Copy-Item "$root\laptop\docker-compose.yml", "$root\laptop\start.ps1" "$To\laptop"
     Copy-Item "$root\laptop\START.bat", "$root\laptop\STOP.bat", "$root\laptop\GUIDE-AR.html" $To

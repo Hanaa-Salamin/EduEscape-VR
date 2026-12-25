@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ==========================================
 # EduEscape VR - Git Ignore
 # ==========================================
@@ -61,6 +60,7 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+!.env.production.example
 appsettings.Local.json
 appsettings.*.Local.json
 secrets.json
@@ -77,10 +77,3 @@ Desktop.ini
 *.tmp
 *.log
 *.bak
-=======
-.env
-bin/
-obj/
-.vs/
-*.user
->>>>>>> d8cf83f (Add Phase 3 implementation files)
