@@ -9,32 +9,58 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"      # this computer only
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]
+      # A real query over TCP. During its first start MySQL runs a temporary server that answers
+      # "ping" on the local socket but does not accept network connections, so the old ping check
+      # reported "healthy" too early and the API failed to connect.
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null"]
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 30
+      start_period: 20s
 
   backend:
     build: ./backend/EduEscape.Api
     container_name: eduescape-api
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
-      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_HTTP_PORTS: "8080"
       ConnectionStrings__Default: "Server=db;Port=3306;Database=${MYSQL_DATABASE};User=${MYSQL_USER};Password=${MYSQL_PASSWORD};"
       Seed__AdminUsername: ${SEED_ADMIN_USERNAME}
       Seed__AdminPassword: ${SEED_ADMIN_PASSWORD}
-      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       Jwt__Key: ${JWT_KEY}
       Jwt__Issuer: EduEscapeVR
       Jwt__Audience: EduEscapeVR-Clients
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"      # Swagger and local tools, this computer only
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  # Admin panel + HTTPS entry point (NFR-08). Proxies /api to the backend.
+  web:
+    build: ./web
+    container_name: eduescape-web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./admin-panel:/usr/share/nginx/html:ro
+      - ./web/certs:/etc/nginx/certs
+    ports:
+      - "8443:8443"                # HTTPS: Unity, Meta Quest and the admin panel
+      - "127.0.0.1:8081:8081"      # admin panel without a certificate warning, this computer only
 
 volumes:
   db_data:
