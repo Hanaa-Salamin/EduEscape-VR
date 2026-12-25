@@ -11,6 +11,8 @@ flowchart LR
   Quest[Meta Quest APK from GitHub Releases] -->|HTTPS| APP
 ```
 
+Live: [admin panel](https://app-production-27529d7c.up.railway.app), [Swagger](https://app-production-27529d7c.up.railway.app/swagger).
+
 ## Production image
 `Dockerfile` in the main folder has three stages: build the API (.NET SDK), build the admin panel (Node: minify), and a small
 runtime that contains only the results. It runs as the user `app`, not root. The API serves the panel, so both have one address,
@@ -41,7 +43,8 @@ No password, key or connection string is in the code or in the image. They come 
 Unity is not built by GitHub Actions, because it needs a personal Unity licence there. The Unity tests run with `scripts/run-unity-tests.ps1`.
 
 ## Set up Railway (once)
-Free plan, no card: $5 of use each month, 0.5 GB memory for each service. Services sleep after 5 to 10 minutes without traffic.
+A new account starts with a trial: $5 for 30 days, no card. When it ends, the services stop until the Free plan is chosen on
+https://railway.com/workspace/plans and both services are deployed again. Free plan: $5 of use each month, 0.5 GB memory for each service.
 
 1. Sign in at https://railway.com with GitHub and create an empty project.
 2. **+ New > Database > MySQL**. Keep the name `MySQL`.
@@ -56,6 +59,7 @@ Free plan, no card: $5 of use each month, 0.5 GB memory for each service. Servic
    ```
    The administrator is created only at the first start. Changing the variable later does not change the password.
 4. `app` > **Settings**: **Networking > Generate Domain**, port 8080. **Deploy > Healthcheck Path**: `/health`.
+   Switch on **Serverless** for `app` and for `MySQL`: they sleep when idle, otherwise the credit does not last a month.
 5. **Project Settings > Tokens**: create a token for `production`.
 6. GitHub repository > **Settings > Secrets and variables > Actions**: secret `RAILWAY_TOKEN` (the token) and variable
    `PRODUCTION_URL` (the address with `https://`, without `/` at the end).
@@ -67,7 +71,7 @@ The old version stays online until `/health` of the new one answers.
 After the server is live, with Unity closed:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\release-apk.ps1 -PublicUrl https://YOUR-ADDRESS -Version v1.0.0
+powershell -ExecutionPolicy Bypass -File scripts\release-apk.ps1 -PublicUrl https://app-production-27529d7c.up.railway.app -Version v1.0.0
 ```
 Try the APK, then run it again with `-Publish` to put it in GitHub Releases.
 
