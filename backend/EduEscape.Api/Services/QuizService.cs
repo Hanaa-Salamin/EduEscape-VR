@@ -14,7 +14,7 @@ public class QuizService(IQuestionRepository repo, IPassPolicy passPolicy) : IQu
         var answers = request.Answers;
 
         // 1) عدد الإجابات = عدد الأسئلة (5)
-        if (answers.Count != questions.Count)
+        if (answers.Count != questions.Count || answers.Any(a => a is null))
             throw new ValidationAppException("INVALID_ANSWER_COUNT", $"Exactly {questions.Count} answers are required.");
 
         // 2) كل إجابة لسؤال مختلف، وكل سؤال موجود
