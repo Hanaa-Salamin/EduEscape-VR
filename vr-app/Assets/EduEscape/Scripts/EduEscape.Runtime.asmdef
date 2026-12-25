@@ -1,0 +1,3 @@
+{ "name": "EduEscape.Runtime", "rootNamespace": "EduEscape",
+  "references": ["Unity.XR.Interaction.Toolkit", "Unity.XR.CoreUtils", "Unity.InputSystem", "Unity.TextMeshPro", "UnityEngine.UI"],
+  "autoReferenced": true }
