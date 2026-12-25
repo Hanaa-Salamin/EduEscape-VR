@@ -15,13 +15,13 @@ public record AdminQuestionResponseDto(int QuestionId, int ComponentId, int Cont
 public class UpdateOptionDto
 {
     public int OptionId { get; set; }
-    [Required] public string Text { get; set; } = "";
+    [Required, MaxLength(500)] public string Text { get; set; } = "";
     public bool IsCorrect { get; set; }
 }
 
 public class UpdateQuestionDto
 {
-    [Required] public string QuestionText { get; set; } = "";
+    [Required, MaxLength(1000)] public string QuestionText { get; set; } = "";
     [Required] public List<UpdateOptionDto> Options { get; set; } = new();
 }
 

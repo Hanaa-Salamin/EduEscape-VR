@@ -78,13 +78,25 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AdminPanel", policy =>
+    {
+        // Only needed when the panel is opened from a separate dev server (e.g. VS Code Live Server).
+        // The Docker "web" service serves the panel and the API from one origin, so it needs no CORS.
+        policy.WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 // ---------- Migrations + Seed ----------
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await db.Database.MigrateAsync();
+    await DatabaseStartup.MigrateWithRetryAsync(db, app.Logger);
     await DbSeeder.SeedAsync(db, app.Configuration);
 }
 
@@ -95,7 +107,18 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors("AdminPanel");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Used by the Docker health check: healthy only when the database can be reached.
+app.MapGet("/health", async (AppDbContext db) =>
+    await db.Database.CanConnectAsync() ? Results.Ok(new { status = "healthy" }) : Results.StatusCode(503))
+    .ExcludeFromDescription();
+
 app.Run();
+
+// Lets the integration tests start the real application (WebApplicationFactory<Program>).
+public partial class Program { }

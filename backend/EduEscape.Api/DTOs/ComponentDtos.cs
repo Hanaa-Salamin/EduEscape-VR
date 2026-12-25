@@ -6,6 +6,6 @@ public record ComponentResponseDto(int ComponentId, string Name, string Descript
 
 public class UpdateComponentDto
 {
-    [Required] public string Description { get; set; } = "";
-    [Required] public string Function { get; set; } = "";
+    [Required, MaxLength(2000)] public string Description { get; set; } = "";
+    [Required, MaxLength(2000)] public string Function { get; set; } = "";
 }

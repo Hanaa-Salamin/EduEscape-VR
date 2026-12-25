@@ -31,7 +31,7 @@ public class QuestionService(IQuestionRepository repo) : IQuestionService
         // ---- قواعد BR-21 / NFR-14 ----
         if (string.IsNullOrWhiteSpace(dto.QuestionText))
             throw new ValidationAppException("EMPTY_FIELDS", "Question text cannot be empty.");
-        if (dto.Options.Count != RequiredOptions)
+        if (dto.Options.Count != RequiredOptions || dto.Options.Any(o => o is null))
             throw new ValidationAppException("INVALID_OPTION_COUNT", "A question must have exactly four options.");
         if (dto.Options.Any(o => string.IsNullOrWhiteSpace(o.Text)))
             throw new ValidationAppException("EMPTY_FIELDS", "Option text cannot be empty.");
