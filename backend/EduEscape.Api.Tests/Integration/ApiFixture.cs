@@ -68,7 +68,8 @@ public class ApiFixture : IAsyncLifetime
             var questions = await db.Questions.AsNoTracking().Include(q => q.Options).OrderBy(q => q.Id).ToListAsync();
             answers = questions.Select((q, i) => new AnswerDto
             {
-                QuestionId = q.Id, ContentVersion = q.ContentVersion,
+                QuestionId = q.Id,
+                ContentVersion = q.ContentVersion,
                 OptionId = q.Options.First(o => o.IsCorrect != i < wrong).Id
             }).ToList();
         });
