@@ -6,6 +6,9 @@ Phase 3 requires at least two Software Design Patterns. EduEscape VR implements:
 |---|---------|----------|-------|
 | 1 | **Repository** | Structural | `Interfaces/I*Repository.cs`, `Repositories/*Repository.cs` |
 | 2 | **Strategy** | Behavioral | `Interfaces/IServices.cs` (`IPassPolicy`), `Services/AllCorrectPassPolicy.cs`, `Services/ThresholdPassPolicy.cs`, used by `Services/QuizService.cs` |
+| 3 | **Observer** | Behavioral | Unity: `QuizController.Passed`/`Changed`, heard by `ExitDoor` and `QuizPanel`; `ContentService.Changed`, heard by `StationLabel`, `DeviceInfoController`, `GameManager` |
+
+Patterns 1 and 2 are the two required ones. Both are covered by unit tests in `backend/EduEscape.Api.Tests/Unit`.
 
 ---
 
@@ -91,6 +94,17 @@ new AllCorrectPassPolicy().IsPassed(4, 5);      // false
 // alternative: pass at 4/5 or better
 new ThresholdPassPolicy(4).IsPassed(4, 5);      // true
 ```
+
+---
+
+## 3. Observer Pattern (Unity)
+
+`QuizController` raises events and does not know who listens. `QuizPanel` draws the new state; `ExitDoor` unlocks.
+
+- **Problem it solves:** without it the quiz would have to call the door and the screen directly, and every error path would
+  need code that keeps the door closed.
+- **Why we chose it:** the door reacts to one event only, `Passed`, which is raised after a valid 5/5 reply. All other results
+  leave it locked without extra code (NFR-07). The Play Mode tests check every error type.
 
 ---
 
