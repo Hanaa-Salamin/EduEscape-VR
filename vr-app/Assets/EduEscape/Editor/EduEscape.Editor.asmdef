@@ -1,0 +1,3 @@
+{ "name": "EduEscape.Editor", "rootNamespace": "EduEscape.EditorTools", "includePlatforms": ["Editor"],
+  "references": ["EduEscape.Runtime", "Unity.XR.Interaction.Toolkit", "Unity.XR.CoreUtils", "Unity.XR.Management", "Unity.XR.Management.Editor", "Unity.TextMeshPro", "UnityEngine.UI",
+    "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"] }
