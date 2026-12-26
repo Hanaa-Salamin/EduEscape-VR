@@ -1,7 +1,7 @@
 # Final demonstration and defense
 
 ## Before the presentation
-1. Ten minutes before: open [Swagger](https://app-production-27529d7c.up.railway.app/swagger). The free server sleeps, and this wakes it up. Repeat right before the start.
+1. Ten minutes before: open [Swagger](https://app-production-27529d7c.up.railway.app/swagger). The free server sleeps, and this wakes it up (8 seconds in our test). Repeat right before the start.
 2. Open: admin panel, Swagger, GitHub **Actions**, GitHub **Releases**, Jira reports, the game (headset or laptop).
 3. Plan B if the internet fails: `docker compose up -d` and the laptop game (`DEMO_GUIDE.md`).
 
