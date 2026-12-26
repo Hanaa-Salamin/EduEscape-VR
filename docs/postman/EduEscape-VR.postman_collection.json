@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "EduEscape VR - API Tests (Phase 3)",
-    "description": "Run with the Collection Runner IN ORDER. Requires the stack running: docker compose up --build",
+    "name": "EduEscape VR - API Tests",
+    "description": "Run with the Collection Runner IN ORDER against a running server (set baseUrl and adminPassword). It changes the Router text and the version of question 1, so do not run it on the live server.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -77,10 +77,10 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test(\"5 components returned\", () => pm.expect(data.length).to.eql(5));",
+              "const items = pm.response.json();",
+              "pm.test(\"5 components returned\", () => pm.expect(items.length).to.eql(5));",
               "pm.test(\"Each has componentId, name, description, function\", () => {",
-              "  data.forEach(c => pm.expect(c).to.have.all.keys(\"componentId\",\"name\",\"description\",\"function\"));",
+              "  items.forEach(c => pm.expect(c).to.have.all.keys(\"componentId\",\"name\",\"description\",\"function\"));",
               "});"
             ]
           }
@@ -114,11 +114,11 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test(\"5 questions\", () => pm.expect(data.length).to.eql(5));",
-              "pm.test(\"4 options per question\", () => data.forEach(q => pm.expect(q.options.length).to.eql(4)));",
+              "const items = pm.response.json();",
+              "pm.test(\"5 questions\", () => pm.expect(items.length).to.eql(5));",
+              "pm.test(\"4 options per question\", () => items.forEach(q => pm.expect(q.options.length).to.eql(4)));",
               "pm.test(\"isCorrect is NOT exposed to the player\", () => {",
-              "  data.forEach(q => q.options.forEach(o => pm.expect(o).to.not.have.property(\"isCorrect\")));",
+              "  items.forEach(q => q.options.forEach(o => pm.expect(o).to.not.have.property(\"isCorrect\")));",
               "  pm.expect(pm.response.text()).to.not.include(\"isCorrect\");",
               "});"
             ]

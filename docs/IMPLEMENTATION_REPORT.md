@@ -68,6 +68,8 @@ Open non-functional requirements: NFR-01 and NFR-12 (headset), NFR-03 and NFR-04
 | Android | Release build | Succeeded: 53 MB, arm64, signed (debug), HTTPS only, marked for Quest devices. Installing and starting it was not tested |
 | Headset | Everything | **Not tested**: no headset available |
 
+Phase 4 added two integration tests for the API documentation: 70 backend tests, all passed (26 December 2026).
+
 In four of the Play Mode tests a player with two simulated controllers grabs, presses, walks and teleports through the real XR rig;
 one plays the whole game. Others show that walking and teleporting do not pass the locked door.
 
@@ -91,4 +93,4 @@ one plays the whole game. Others show that walking and teleporting do not pass t
 
 ## 10. Readiness
 Ready for a demonstration in the Unity Editor with the real server. Before submission the team still has to:
-test on the headset, test with five users, review and merge the pull requests, and update Jira.
+test on the headset, test with five users, and update Jira. Phase 4 and all open points: `SUBMISSION_CHECKLIST.md`.

@@ -13,15 +13,18 @@ public class QuizServiceTests
     // Question q (1..5) has options q*10+1 .. q*10+4; option q*10+2 is the correct one.
     private static List<Question> Questions() => Enumerable.Range(1, 5).Select(q => new Question
     {
-        Id = q, ComponentId = q, ContentVersion = 3, QuestionText = $"Question {q}",
+        Id = q,
+        ComponentId = q,
+        ContentVersion = 3,
+        QuestionText = $"Question {q}",
         Options = Enumerable.Range(1, 4).Select(o => new Option
-            { Id = q * 10 + o, QuestionId = q, OptionText = $"Option {o}", IsCorrect = o == 2 }).ToList()
+        { Id = q * 10 + o, QuestionId = q, OptionText = $"Option {o}", IsCorrect = o == 2 }).ToList()
     }).ToList();
 
     private static EvaluateQuizRequestDto Request(int wrongAnswers = 0) => new()
     {
         Answers = Enumerable.Range(1, 5).Select(q => new AnswerDto
-            { QuestionId = q, OptionId = q * 10 + (q <= wrongAnswers ? 1 : 2), ContentVersion = 3 }).ToList()
+        { QuestionId = q, OptionId = q * 10 + (q <= wrongAnswers ? 1 : 2), ContentVersion = 3 }).ToList()
     };
 
     private static QuizService Service()

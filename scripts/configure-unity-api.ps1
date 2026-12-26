@@ -5,10 +5,30 @@ Run it after the first "docker compose up", and again when the computer's addres
   .\scripts\configure-unity-api.ps1                       finds the Wi-Fi/LAN address
   .\scripts\configure-unity-api.ps1 -HostAddress 10.0.0.7 uses the given address
   .\scripts\configure-unity-api.ps1 -Usb                  headset on a USB cable (adb reverse)
+  .\scripts\configure-unity-api.ps1 -PublicUrl https://x  the cloud server (docs/DEPLOYMENT.md)
 #>
-param([string]$HostAddress, [switch]$Usb, [int]$Port = 8443, [int]$TimeoutSeconds = 10)
+param([string]$HostAddress, [switch]$Usb, [int]$Port = 8443, [int]$TimeoutSeconds = 10, [string]$PublicUrl)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+$folder = Join-Path $root 'vr-app\Assets\StreamingAssets'
+
+function Save-Config([string]$EditorUrl, [string]$DeviceUrl, [string]$Sha256, [int]$Timeout) {
+    New-Item -ItemType Directory -Force $folder | Out-Null
+    $json = [ordered]@{ editorBaseUrl = $EditorUrl; deviceBaseUrl = $DeviceUrl; certificateSha256 = $Sha256; timeoutSeconds = $Timeout } | ConvertTo-Json
+    [IO.File]::WriteAllText((Join-Path $folder 'api-config.json'), $json)
+    Write-Host "Saved vr-app\Assets\StreamingAssets\api-config.json"
+}
+
+if ($PublicUrl) {
+    if ($PublicUrl -notmatch '^https://[^/]+/?$') { throw 'Give the address only, with https, for example https://eduescape.up.railway.app' }
+    $api = $PublicUrl.TrimEnd('/') + '/api/v1'
+    # A public server has a certificate that every device trusts and that is renewed often, so none is pinned.
+    # The free plan sleeps when idle and needs time to wake up, therefore the longer timeout.
+    Save-Config $api $api '' ([Math]::Max($TimeoutSeconds, 40))
+    Write-Host "Server address: $PublicUrl"
+    return
+}
+
 $certificate = Join-Path $root 'web\certs\server.crt'
 if (-not (Test-Path $certificate)) { throw "Certificate not found. Start the server first: docker compose up -d --build" }
 
@@ -23,16 +43,6 @@ if (-not $HostAddress) {
 
 $sha = (New-Object System.Security.Cryptography.X509Certificates.X509Certificate2 $certificate).RawData
 $hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($sha)) -replace '-', ''
-$folder = Join-Path $root 'vr-app\Assets\StreamingAssets'
-New-Item -ItemType Directory -Force $folder | Out-Null
-$json = [ordered]@{
-    editorBaseUrl     = "https://localhost:$Port/api/v1"
-    deviceBaseUrl     = "https://${HostAddress}:$Port/api/v1"
-    certificateSha256 = $hash
-    timeoutSeconds    = $TimeoutSeconds
-} | ConvertTo-Json
-[IO.File]::WriteAllText((Join-Path $folder 'api-config.json'), $json)
-
-Write-Host "Saved vr-app\Assets\StreamingAssets\api-config.json"
+Save-Config "https://localhost:$Port/api/v1" "https://${HostAddress}:$Port/api/v1" $hash $TimeoutSeconds
 Write-Host "Headset address: https://${HostAddress}:$Port"
 if ($Usb) { Write-Host "With the headset connected, run: adb reverse tcp:$Port tcp:$Port" }

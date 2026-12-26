@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using EduEscape.Api.Data;
+using EduEscape.Api.Documentation;
 using EduEscape.Api.Interfaces;
 using EduEscape.Api.Middleware;
 using EduEscape.Api.Repositories;
@@ -9,15 +10,20 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Cloud platforms choose the port and pass it in PORT. Without it ASPNETCORE_HTTP_PORTS is used.
+if (builder.Configuration["PORT"] is { Length: > 0 } port)
+    builder.WebHost.UseUrls($"http://+:{port}");
 
 // ---------- Database ----------
 var connStr = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("Connection string 'Default' missing");
 builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseMySql(connStr, new MySqlServerVersion(new Version(8, 0, 36))));
+    opt.UseMySql(connStr, new MySqlServerVersion(new Version(8, 0, 36)),
+        // A free cloud database sleeps when nobody uses it: the first connection that wakes it can fail.
+        mysql => mysql.EnableRetryOnFailure(3, TimeSpan.FromSeconds(2), null)));
 
 // ---------- Dependency Injection ----------
 builder.Services.AddScoped<IComponentRepository, ComponentRepository>();
@@ -46,8 +52,10 @@ builder.Services
     {
         o.TokenValidationParameters = new TokenValidationParameters
         {
-            ValidateIssuer = true, ValidIssuer = jwt["Issuer"],
-            ValidateAudience = true, ValidAudience = jwt["Audience"],
+            ValidateIssuer = true,
+            ValidIssuer = jwt["Issuer"],
+            ValidateAudience = true,
+            ValidAudience = jwt["Audience"],
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
             ValidateLifetime = true,
@@ -64,19 +72,7 @@ builder.Services.AddControllers().ConfigureApiBehaviorOptions(o =>
 
 // ---------- Swagger ----------
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
-{
-    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-    {
-        Name = "Authorization", Type = SecuritySchemeType.Http,
-        Scheme = "bearer", BearerFormat = "JWT", In = ParameterLocation.Header
-    });
-    c.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        { new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } },
-          Array.Empty<string>() }
-    });
-});
+builder.Services.AddApiDocumentation();
 
 builder.Services.AddCors(options =>
 {
@@ -102,11 +98,21 @@ using (var scope = app.Services.CreateScope())
 
 // ---------- Pipeline ----------
 app.UseMiddleware<ExceptionHandlingMiddleware>();
-if (app.Environment.IsDevelopment())
+app.Use((context, next) =>
+{
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers.XFrameOptions = "DENY";
+    return next(context);
+});
+if (app.Configuration.GetValue("Swagger:Enabled", app.Environment.IsDevelopment()))
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// The production image contains the admin panel in wwwroot. In development nginx serves it and the folder is empty.
+app.UseDefaultFiles();
+app.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-cache" });
 
 app.UseCors("AdminPanel");
 app.UseAuthentication();
