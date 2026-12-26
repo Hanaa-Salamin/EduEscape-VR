@@ -97,6 +97,7 @@ Docker must be running for the backend tests, and the Unity window must be close
 |---|---|
 | [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) | What was built, test results, limits, what is left |
 | [REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Every SRS requirement, where it is implemented, how it was tested |
+| [SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md) | Every item of phases 2, 3 and 4, where it is, what is open |
 | [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production image, CI/CD, cloud setup, APK release, API documentation |
 | [DEFENSE_GUIDE.md](docs/DEFENSE_GUIDE.md) | Final presentation and likely questions |
 | [UNITY_GUIDE.md](docs/UNITY_GUIDE.md) | Editor menu, connection settings, simulator keys, Android build, headset |
