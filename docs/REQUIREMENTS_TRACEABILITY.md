@@ -86,9 +86,9 @@ From SRS table 2.15. The test case of FR-01 is TC-01, and so on.
 |---|---|
 | Production container, secrets outside the code | Verified: run locally with 0.5 GB for each service, and live |
 | CI on pull requests | Verified: pull request 4 |
-| CD after a merge to `main` | Open: runs for the first time after the merge |
+| CD after a merge to `main` | Verified: 26 December 2026, second attempt; the live server answers with the merged commit |
 | Cloud server with HTTPS | Verified as player; admin endpoints refuse calls without a token. Open: admin login on the live panel |
 | Admin change reaches the player | Verified: browser test against the production image |
 | Swagger and Postman for both actors | Verified: integration test; 23 requests, 40 checks |
-| APK for the live server | Built, signature checked. Open: start it on a headset |
+| APK for the live server | Verified: built, signature checked, published as v1.0.0. Open: start it on a headset |
 | Jira reports, presentation | Team action |
