@@ -26,11 +26,36 @@ Source: SRS tables 2.3, 2.4, 2.15, 2.16 and section 2.4. "Verified" is used only
 | FR-18 | Update question | QuestionService, API-07 | TC-18 | Verified: unit, integration, browser |
 | FR-19 | Logout | dashboard.js | TC-19 | Verified: browser |
 
+## Jira tickets
+From SRS table 2.15. The test case of FR-01 is TC-01, and so on.
+
+| Requirement | User story | Use case | Jira |
+|---|---|---|---|
+| FR-01 | US-01 | UC-01 | EV-15 |
+| FR-02 | US-02 | UC-02 | EV-16 |
+| FR-03 | US-03 | UC-02 | EV-18 |
+| FR-04 | US-04 | UC-02 | EV-19 |
+| FR-05 | US-05 | UC-03 | EV-20 |
+| FR-06 | US-06 | UC-04 | EV-21 |
+| FR-07 | US-07 | UC-04 | EV-22 |
+| FR-08 | US-08 | UC-04 | EV-33 |
+| FR-09 | US-09 | UC-04 | EV-23 |
+| FR-10 | US-10 | UC-04 | EV-24 |
+| FR-11 | US-11 | UC-05 | EV-25 |
+| FR-12 | US-12 | UC-04, UC-06 | EV-26 |
+| FR-13 | US-13 | UC-06 | EV-27 |
+| FR-14 | US-14 | UC-07 | EV-34 |
+| FR-15 | US-15 | UC-08 | EV-35 |
+| FR-16 | US-16 | UC-08 | EV-36 |
+| FR-17 | US-17 | UC-09 | EV-37 |
+| FR-18 | US-18 | UC-09 | EV-38 |
+| FR-19 | US-19 | UC-10 | EV-39 |
+
 ## Non-functional requirements
 | ID | Requirement | Implementation | Status |
 |---|---|---|---|
 | NFR-01 | 72 FPS on Quest | Low-poly meshes, shared materials, baked light | Open: needs the headset |
-| NFR-02 | 95% of requests < 2 s | API | Verified on this computer: p95 15 ms. Open: over Wi-Fi from the headset |
+| NFR-02 | 95% of requests < 2 s | API | Verified on this computer: p95 15 ms; live server over the internet: p95 0.34 s. The first request after the free server slept took 8.3 s. Open: from the headset |
 | NFR-03 | 4 of 5 users start and find information | Welcome board, labels | Open: needs five users |
 | NFR-04 | 4 of 5 users can read panels | Large text, fixed distance | Open: needs five users |
 | NFR-05 | Camera moves only by the player | No scripted camera; panels are placed once | Verified in the Editor: Camera_NeverMovesWithoutThePlayer. Comfort open: headset |
@@ -55,3 +80,15 @@ Source: SRS tables 2.3, 2.4, 2.15, 2.16 and section 2.4. "Verified" is used only
 | 3 Unit and integration tests | Verified; headset open |
 | 4 Docker Compose | Verified |
 | 5 Jira, branches, pull requests, review | Team action |
+
+## Phase 4 assignment
+| Item | Status |
+|---|---|
+| Production container, secrets outside the code | Verified: run locally with 0.5 GB for each service, and live |
+| CI on pull requests | Verified: pull request 4 |
+| CD after a merge to `main` | Open: runs for the first time after the merge |
+| Cloud server with HTTPS | Verified as player; admin endpoints refuse calls without a token. Open: admin login on the live panel |
+| Admin change reaches the player | Verified: browser test against the production image |
+| Swagger and Postman for both actors | Verified: integration test; 23 requests, 40 checks |
+| APK for the live server | Built, signature checked. Open: start it on a headset |
+| Jira reports, presentation | Team action |

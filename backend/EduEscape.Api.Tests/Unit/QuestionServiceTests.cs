@@ -12,7 +12,9 @@ public class QuestionServiceTests
 {
     private readonly Question _question = new()
     {
-        Id = 1, ContentVersion = 1, QuestionText = "Old",
+        Id = 1,
+        ContentVersion = 1,
+        QuestionText = "Old",
         Options = Enumerable.Range(1, 4).Select(i => new Option { Id = i, OptionText = $"Old {i}", IsCorrect = i == 1 }).ToList()
     };
     private readonly Mock<IQuestionRepository> _repo = new();

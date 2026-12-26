@@ -1,0 +1,103 @@
+# Checks every pull request to main and every push to main. A red check means: do not merge.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new commit on a pull request stops the older run. Runs on main always finish, because CD waits for them.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: C# format
+        run: |
+          dotnet format backend/EduEscape.sln --verify-no-changes
+          dotnet format backend/EduEscape.E2E.Tests --verify-no-changes
+      - name: JavaScript lint (admin panel)
+        working-directory: admin-panel
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run lint
+
+  test:
+    name: ${{ matrix.kind }} tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [Unit, Integration]   # Integration starts a temporary MySQL container
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Build (warnings are errors)
+        run: dotnet build backend/EduEscape.sln -c Release -warnaserror
+      - name: Test
+        run: >
+          dotnet test backend/EduEscape.sln -c Release --no-build
+          --filter "FullyQualifiedName~.${{ matrix.kind }}."
+          --logger "console;verbosity=normal" --logger "trx;LogFileName=${{ matrix.kind }}.trx" --results-directory TestResults
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results-${{ matrix.kind }}
+          path: TestResults
+
+  production:
+    name: Production image and end-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Random passwords for this run
+        run: |
+          new() { value=$(openssl rand -hex 24); echo "::add-mask::$value" >&2; echo "$value"; }
+          admin=$(new)
+          {
+            echo "MYSQL_ROOT_PASSWORD=$(new)"
+            echo "MYSQL_DATABASE=eduescape"
+            echo "MYSQL_USER=eduescape_user"
+            echo "MYSQL_PASSWORD=$(new)"
+            echo "SEED_ADMIN_USERNAME=admin"
+            echo "SEED_ADMIN_PASSWORD=$admin"
+            echo "JWT_KEY=$(new)"
+          } > .env.production
+          echo "E2E_ADMIN_PASSWORD=$admin" >> "$GITHUB_ENV"
+      - name: Build and start the production image
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build --wait --wait-timeout 180
+      - name: API collection (Postman)
+        run: >
+          npx --yes newman@6.2.3 run docs/postman/EduEscape-VR.postman_collection.json
+          --env-var baseUrl=http://localhost:8090 --env-var "adminPassword=$E2E_ADMIN_PASSWORD"
+      - name: Browser tests (admin panel to player)
+        env:
+          E2E_BASE_URL: http://localhost:8090
+        run: dotnet test backend/EduEscape.E2E.Tests --logger "console;verbosity=normal"
+      - name: Server log
+        if: failure()
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production logs --tail 100

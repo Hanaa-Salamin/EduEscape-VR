@@ -184,7 +184,9 @@ public class ContentAndAdminApiTests(ApiFixture api)
             var hub = new Component { Name = "Hub", Description = "d", Function = "f" };
             var question = new Question
             {
-                QuestionText = "What is a hub?", ContentVersion = 1, Component = hub,
+                QuestionText = "What is a hub?",
+                ContentVersion = 1,
+                Component = hub,
                 Options = Enumerable.Range(1, 4).Select(i => new Option { OptionText = $"o{i}", IsCorrect = i == 1 }).ToList()
             };
             db.Add(question); await db.SaveChangesAsync(); id = question.Id;

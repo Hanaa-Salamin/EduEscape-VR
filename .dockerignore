@@ -1,0 +1,11 @@
+# Only what the production image needs. Everything else, also .env, stays out of the build.
+*
+!backend
+backend/*
+!backend/EduEscape.Api
+!admin-panel
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.env*
