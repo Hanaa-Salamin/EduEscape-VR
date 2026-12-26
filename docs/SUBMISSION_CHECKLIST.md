@@ -23,24 +23,23 @@ State on 26 December 2026. "Team" marks steps that need a person: an approval, a
 | VR game and admin panel with live data, loading and error states | `vr-app`, `admin-panel` | Done |
 | Unit and integration tests | `backend/EduEscape.Api.Tests`, `vr-app/Assets/EduEscape/Tests` | Done |
 | Docker Compose | `docker-compose.yml` | Done; Team: run it once on each member's computer |
-| Branches, reviewed pull requests | Pull requests 1, 2 and 3 | Merged |
+| Branches, reviewed pull requests | Pull requests 1 to 4 | Merged |
 | Jira tickets moved to Done with the real sprint dates | Jira | Team |
 
 ## Phase 4: deployment and defense
 | Item | Where | State |
 |---|---|---|
 | Production container, settings outside the code | `Dockerfile`, `docker-compose.prod.yml` | Done |
-| CI: lint, build, unit, integration, API and browser tests | `.github/workflows/ci.yml` | Runs on pull request 4 |
-| CD: image and deployment | `.github/workflows/cd.yml` | Starts after the merge; needs the secret `RAILWAY_TOKEN` |
+| CI: lint, build, unit, integration, API and browser tests | `.github/workflows/ci.yml` | Done: green on pull request 4 and on `main` |
+| CD: image and deployment | `.github/workflows/cd.yml` | Done: [first run](https://github.com/Hanaa-Salamin/EduEscape-VR/actions/runs/51922948654) after the merge of pull request 4. The registry refused the image once; the repeated run passed |
 | Live server | [Panel](https://app-production-27529d7c.up.railway.app), [Swagger](https://app-production-27529d7c.up.railway.app/swagger) | Online; Team: log in to the panel once and save an edit |
 | API documentation | Swagger, `docs/postman` | Done |
-| Quest APK in GitHub Releases | `scripts/release-apk.ps1` | Built; published after the merge |
+| Quest APK in GitHub Releases | [Release v1.0.0](https://github.com/Hanaa-Salamin/EduEscape-VR/releases/tag/v1.0.0), `scripts/release-apk.ps1` | Published; not tried on a headset |
 | Presentation | [DEFENSE_GUIDE.md](DEFENSE_GUIDE.md) | Team: rehearse, every member answers the pattern questions |
 | Jira velocity, points per member | Jira > Reports | Team |
 
 ## Only the team can do
-1. Review and merge pull request 4. A member who did not write it approves it.
-2. After that merge, open a pull request from `main` to `develop`, so that both branches are equal (SRS 4.1.4).
-3. Quest headset: the nine steps in [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) section 9, then five users with [USER_TEST_FORM.md](USER_TEST_FORM.md). Without them NFR-01, 03, 04 and 12 stay open.
-4. Jira, as in the tables above.
-5. About 24 January 2027: choose Railway's Free plan, see [DEPLOYMENT.md](DEPLOYMENT.md). Otherwise the live server stops.
+1. Review and merge the pull request from `main` to `develop`, so that `develop` has everything (SRS 4.1.4).
+2. Quest headset: the nine steps in [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) section 9, then five users with [USER_TEST_FORM.md](USER_TEST_FORM.md). Without them NFR-01, 03, 04 and 12 stay open.
+3. Jira, as in the tables above.
+4. About 24 January 2027: choose Railway's Free plan, see [DEPLOYMENT.md](DEPLOYMENT.md). Otherwise the live server stops.
